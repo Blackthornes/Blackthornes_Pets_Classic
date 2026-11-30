@@ -378,6 +378,24 @@ function SettingsUI:BuildPages()
     end, true)
     controls.quickFeed:SetPoint("TOPLEFT", CONTROL_X, -2)
 
+    -- On the game's pet frame, or free to drag: 1 or 2 on the choice.
+    local PLACES = { L["On Pet Frame"], L["Free"] }
+    local function PlaceChoice(row, onChange)
+        local choice = Widgets.CreateChoice(row, {
+            min = 1, max = 2, step = 1, value = 2,
+            format = function(value) return PLACES[value] end,
+            onChange = function(value) onChange(value == 1) end,
+        })
+        ns.SettingsPages.FitStepper(choice, PLACES)
+        choice:SetPoint("TOPLEFT", CONTROL_X, -2)
+        return choice
+    end
+
+    local feedPlaceRow = pages:Row("pet", 1, L["Button Place:"], nil)
+    controls.feedButtonPlace = PlaceChoice(feedPlaceRow, function(onFrame)
+        ns.FeedButton:SetPlace(onFrame)
+    end)
+
     -- The Pet XP bar (UI/PetXPBar.lua): a hunter's pet's XP on screen,
     -- Farmer's XP bar look. Off unless ticked.
     pages:Section("pet", 1, L["PET XP BAR"])
@@ -426,10 +444,18 @@ function SettingsUI:BuildPages()
     controls.petXPBarCheer:SetPoint("TOPLEFT", CONTROL_X, -2)
 
     local xpPlaceRow = pages:Row("pet", 1, L["Bar Place:"], nil)
+    controls.petXPBarPlace = PlaceChoice(xpPlaceRow, function(onFrame)
+        ns.PetXPBar:SetPlace(onFrame)
+    end)
     controls.petXPBarReset = Widgets.CreateButton(xpPlaceRow, L["Set Default"], function()
         ns.PetXPBar:Reset()
     end, { width = 110, height = 20 })
-    controls.petXPBarReset:SetPoint("TOPLEFT", CONTROL_X, 0)
+    if CONTROL_X + controls.petXPBarPlace:GetWidth() + gap + 110 <= COLUMN_WIDTH then
+        controls.petXPBarReset:SetPoint("LEFT", controls.petXPBarPlace, "RIGHT", gap, 0)
+    else
+        controls.petXPBarReset:SetPoint("TOPLEFT", CONTROL_X, -24)
+        GrowRow(xpPlaceRow, 22)
+    end
 
 
     pages:Section("pet", 2, L["TAMING"])
@@ -677,6 +703,8 @@ function SettingsUI:Refresh()
     controls.keepFood:SetChecked(ns.db.keepFood == true)
     controls.keepFoodCount:SetValue(tonumber(ns.db.keepFoodCount) or ns.Food.KEEP_DEFAULT, true)
     controls.quickFeed:SetChecked(ns.db.quickFeed ~= false)
+    controls.feedButtonPlace:SetValue(ns.FeedButton:OnPetFrame() and 1 or 2, true)
+    controls.petXPBarPlace:SetValue(ns.PetXPBar:OnPetFrame() and 1 or 2, true)
     controls.soulShards:SetChecked(ns.db.soulShards == true)
     controls.stoneReminder:SetChecked(ns.db.stoneReminder == true)
     controls.shardTracker:SetChecked(ns.db.shardTracker == true)

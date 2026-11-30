@@ -253,6 +253,14 @@ error. Otherwise:
   0 for food it eats that is not carried; nil when not known (food it does
   not eat, buff food with "Never feed buff food" ticked, or bags not all
   read).
+- `keep`, `extra`, `keepAll` (2026-11-30, from Forever's `0d9f247`): only
+  while "Food to Keep:" on the Pet page is ticked and the bags are all
+  read. `keep` is how many of this item to hold on to, `extra` how many
+  more are carried, `keepAll` true while the whole wanted amount is not
+  carried yet. The amount is `keepFoodCount` (40, 5 to 200) and the box
+  `keepFood` (off unless ticked), account wide, never rename them; it is
+  shared out best food first by `Food.KeepPlan`. Butler never sells or
+  deletes food on it; it may only mail the extra.
 
 Butler asks once per bag item, a hundred in one frame, so the pet and the
 food (`Food:Latest`, itself kept between bag events) are read once and kept
@@ -356,6 +364,17 @@ xpbar [on|off|reset]`. Saved, account wide, never rename them: `petXPBar`,
 `petXPBarX`, `petXPBarY`. Tested in `tools/test_petxpbar.lua`. Not yet seen
 in game.
 
+"Bar Place:" picks On Pet Frame or Free (2026-11-30, from Forever's
+`0380043`; `petXPBarPlace`, account wide, nil for Free, never rename it):
+On Pet Frame puts the bar just under the game's pet frame by screen
+position (`ns.PetFrameRect`, read only), and the drag is off there. Set
+Default sits on the same row, or the next line when it doesn't fit. The
+Feed button over the quest tracker has the same choice, "Button Place:"
+(`feedButtonPlace` in the character save, nil for Free, never rename it):
+On Pet Frame puts it just right of the pet frame. Two pets of one name are
+kept apart by NPC ID or level, so a new one starts its own session
+(Forever's `bebd335`).
+
 ## The Shard Tracker
 
 The owner said build it (2026-11-07, from a mockup; Forever's `350c7b7`
@@ -376,6 +395,8 @@ WARLOCK on the Pet page, and `/bpet tracker [on|off|reset]`. Drag to move,
 right-click puts it back. Saved, account wide, never rename them:
 `shardTracker`, `shardTrackerScale` (nil for 100), `shardTrackerX`/
 `shardTrackerY` (its bottom left in screen units, so a new size keeps it).
+A Spellstone slot (Forever's `7e6036e`) shows once Create Spellstone is
+learned (`Stones.SPELLSTONES`, `SPELL_SPELLS`, Classic's IDs).
 `Stones.SOULSTONES` are Classic's item IDs. Tested in
 `tools/test_shardtracker.lua`. Not yet seen in game.
 
@@ -390,7 +411,9 @@ nothing while dead. Off unless ticked: "Stone Reminder:" under WARLOCK on
 the Pet page (`stoneReminder`, account wide, never rename it) and `/bpet
 stones [on|off]`. `Logic/Stones.lua` knows Classic's Healthstone items,
 Create Healthstone and Create Soulstone ranks and the Soulstone buffs by
-ID, reads all in a pcall, and saves nothing. Tested in
+ID, reads all in a pcall, and saves nothing. When the client won't let
+the buffs be read, the Soulstone answer is "not sure" (nil) and nothing is
+said (Forever's `bebd335`). Tested in
 `tools/test_stones.lua`. Not yet seen in game.
 
 ## The one window (Classic first)
