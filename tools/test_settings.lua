@@ -232,6 +232,22 @@ ns.db.settingsX = 400
 ns.commands.windows.fn("reset")
 suite.check("/bpet windows reset puts it back too", ns.db.settingsX == nil)
 
+-- Button Place and Bar Place: On Pet Frame or Free, Free unless picked.
+suite.check("both places start on Free",
+    controls.petXPBarPlace:GetValue() == 2 and controls.feedButtonPlace:GetValue() == 2)
+controls.petXPBarPlace:SetValue(1)
+controls.feedButtonPlace:SetValue(1)
+suite.check("On Pet Frame is kept for each",
+    ns.db.petXPBarPlace == "frame" and ns.charDB.feedButtonPlace == "frame")
+controls.petXPBarPlace:SetValue(2)
+controls.feedButtonPlace:SetValue(2)
+suite.check("and Free clears it", ns.db.petXPBarPlace == nil and ns.charDB.feedButtonPlace == nil)
+suite.check("Bar Place keeps its Set Default", controls.petXPBarReset ~= nil)
+
+-- Food to Keep: off unless ticked, 40 unless changed.
+suite.check("Food to Keep starts off at 40",
+    not controls.keepFood:GetChecked() and controls.keepFoodCount:GetValue() == 40)
+
 -- A client with neither options API still loads.
 local ns2 = env.Load()
 _G.UnitClass = function() return "Hunter", "HUNTER" end

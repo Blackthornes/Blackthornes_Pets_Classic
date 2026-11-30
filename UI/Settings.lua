@@ -347,6 +347,28 @@ function SettingsUI:BuildPages()
     end, false)
     controls.neverFeedBuffFood:SetPoint("TOPLEFT", CONTROL_X, -2)
 
+    -- Food to Keep: the tick and its number share a row; Butler mails the
+    -- rest to its bank alt (Logic/Food.lua, Logic/Butler.lua).
+    local keepFoodRow = pages:Row("pet", 1, L["Food to Keep:"],
+        L["Keeps this many pieces of food your pet eats. Butler mails the rest to your bank alt."])
+
+    controls.keepFood = Widgets.CreateCheckbox(keepFoodRow, L["On"], function(checked)
+        ns.Food:SetKeep(checked)
+    end, false)
+    controls.keepFood:SetPoint("TOPLEFT", CONTROL_X, -2)
+
+    controls.keepFoodCount = Widgets.CreateStepper(keepFoodRow, {
+        min = ns.Food.KEEP_MIN, max = ns.Food.KEEP_MAX,
+        step = ns.Food.KEEP_STEP, value = ns.Food.KEEP_DEFAULT,
+        onChange = function(value) ns.Food:SetKeepCount(value) end,
+    })
+    if CONTROL_X + controls.keepFood:GetWidth() + gap + controls.keepFoodCount:GetWidth() <= COLUMN_WIDTH then
+        controls.keepFoodCount:SetPoint("LEFT", controls.keepFood, "RIGHT", gap, 0)
+    else
+        controls.keepFoodCount:SetPoint("TOPLEFT", CONTROL_X, -24)
+        GrowRow(keepFoodRow, 22)
+    end
+
     local quickFeedRow = pages:Row("pet", 1, L["Feed Button:"],
         L["A Feed button above your quests while your pet is hungry."])
 
@@ -355,6 +377,24 @@ function SettingsUI:BuildPages()
         if ns.Food then ns.Food:Update() end
     end, true)
     controls.quickFeed:SetPoint("TOPLEFT", CONTROL_X, -2)
+
+    -- On the game's pet frame, or free to drag: 1 or 2 on the choice.
+    local PLACES = { L["On Pet Frame"], L["Free"] }
+    local function PlaceChoice(row, onChange)
+        local choice = Widgets.CreateChoice(row, {
+            min = 1, max = 2, step = 1, value = 2,
+            format = function(value) return PLACES[value] end,
+            onChange = function(value) onChange(value == 1) end,
+        })
+        ns.SettingsPages.FitStepper(choice, PLACES)
+        choice:SetPoint("TOPLEFT", CONTROL_X, -2)
+        return choice
+    end
+
+    local feedPlaceRow = pages:Row("pet", 1, L["Button Place:"], nil)
+    controls.feedButtonPlace = PlaceChoice(feedPlaceRow, function(onFrame)
+        ns.FeedButton:SetPlace(onFrame)
+    end)
 
     -- The Pet XP bar (UI/PetXPBar.lua): a hunter's pet's XP on screen,
     -- Farmer's XP bar look. Off unless ticked.
@@ -404,10 +444,18 @@ function SettingsUI:BuildPages()
     controls.petXPBarCheer:SetPoint("TOPLEFT", CONTROL_X, -2)
 
     local xpPlaceRow = pages:Row("pet", 1, L["Bar Place:"], nil)
+    controls.petXPBarPlace = PlaceChoice(xpPlaceRow, function(onFrame)
+        ns.PetXPBar:SetPlace(onFrame)
+    end)
     controls.petXPBarReset = Widgets.CreateButton(xpPlaceRow, L["Set Default"], function()
         ns.PetXPBar:Reset()
     end, { width = 110, height = 20 })
-    controls.petXPBarReset:SetPoint("TOPLEFT", CONTROL_X, 0)
+    if CONTROL_X + controls.petXPBarPlace:GetWidth() + gap + 110 <= COLUMN_WIDTH then
+        controls.petXPBarReset:SetPoint("LEFT", controls.petXPBarPlace, "RIGHT", gap, 0)
+    else
+        controls.petXPBarReset:SetPoint("TOPLEFT", CONTROL_X, -24)
+        GrowRow(xpPlaceRow, 22)
+    end
 
 
     pages:Section("pet", 2, L["TAMING"])
@@ -652,7 +700,11 @@ function SettingsUI:Refresh()
     controls.feedWarnOnlyUnhappy:SetChecked(ns.db.feedWarnOnlyUnhappy == true)
     controls.lowFoodWarning:SetChecked(ns.db.lowFoodWarning ~= false)
     controls.neverFeedBuffFood:SetChecked(ns.db.neverFeedBuffFood == true)
+    controls.keepFood:SetChecked(ns.db.keepFood == true)
+    controls.keepFoodCount:SetValue(tonumber(ns.db.keepFoodCount) or ns.Food.KEEP_DEFAULT, true)
     controls.quickFeed:SetChecked(ns.db.quickFeed ~= false)
+    controls.feedButtonPlace:SetValue(ns.FeedButton:OnPetFrame() and 1 or 2, true)
+    controls.petXPBarPlace:SetValue(ns.PetXPBar:OnPetFrame() and 1 or 2, true)
     controls.soulShards:SetChecked(ns.db.soulShards == true)
     controls.stoneReminder:SetChecked(ns.db.stoneReminder == true)
     controls.shardTracker:SetChecked(ns.db.shardTracker == true)

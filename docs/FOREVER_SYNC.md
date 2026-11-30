@@ -3,7 +3,7 @@
 Where this Classic Era copy stands against Forever Pets
 (`Blackthornes/Blackthornes_Pets`). Forever is only ever read from here.
 
-Last Forever commit copied over: `9a174be` (Forever main, 2026-11-02).
+Last Forever commit copied over: `0380043` (Forever main, idea check of 2026-11-21).
 The first copy was made from `dfc8d41` (Forever main, the merge of
 its PR #138, 2026-10-24). This copy was made from it with its history on
 2026-10-24.
@@ -81,6 +81,14 @@ Copied over since, one at a time:
     FILE_VERSION 7 and `tools/test_sharedwindow.lua`, copied from
     Equipment Classic so all five stay the same; the test uses Era's
     `AuctionFrame`).
+  - From the 2026-11-21 idea check (2026-11-30): `9915810` the Compendium
+    says why a tamed beast ranks where it does; `7e6036e` a Spellstone
+    slot on the Shard Tracker (Classic's item and spell IDs); `0d9f247`
+    Food to Keep, with `keep`, `extra` and `keepAll` on Butler's Advise;
+    `bebd335` Soulstone waits for readable buffs and the Pet XP bar tells
+    two pets of one name apart; `0380043` Feed button and Pet XP bar On
+    Pet Frame, hand ported: Classic has no per-class row hiding in
+    Settings, and the bar's choice shares its row with Set Default.
 
 Every catch-up reads `docs/CLASSIC_DIFFERENCES.md` first, and the PR that
 brings Forever commits over updates the line above to the newest one it took.
