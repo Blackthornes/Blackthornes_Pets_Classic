@@ -5,11 +5,11 @@
 local _, ns = ...
 
 ns.WHATS_NEW = {
-    { version = "0.10.0", lines = {
-        "Feeding waits until your pet has finished eating.",
-        "Shard Tracker stones can be clicked to make or use them.",
-        "Mute All Sounds quiets every Blackthornes sound at once.",
-        "Windows remember where you drag them.",
+    { version = "0.11.0", lines = {
+        "Food to Keep sets how much pet food to hold on to.",
+        "The Shard Tracker shows a Spellstone slot.",
+        "The pet XP bar and Feed button can sit by the pet frame.",
+        "The Compendium says why a tamed beast ranks where it does.",
     } },
     { version = "0.9.0", lines = {
         "A new pet XP bar shows your hunter pet's progress.",

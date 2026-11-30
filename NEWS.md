@@ -23,7 +23,17 @@ tell a friend: no hype, no questions to the reader, no exclamation marks
 outside the thanks line, no dashes as punctuation, no "now you can". The
 tool prints a note for a shipped line that reads like an advert.
 
-## 0.10.0
+## 0.11.0
+
+- Food to Keep sets how much pet food to hold on to.
+- The Shard Tracker shows a Spellstone slot.
+- The pet XP bar and Feed button can sit by the pet frame.
+- The Compendium says why a tamed beast ranks where it does.
+
+Fixes and changes:
+- Various bug fixes.
+
+0.10.0
 
 - Feeding waits until your pet has finished eating.
 - Shard Tracker stones can be clicked to make or use them.

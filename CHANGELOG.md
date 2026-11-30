@@ -4,6 +4,14 @@ Versions follow [semantic versioning](https://semver.org): the middle number
 moves for new behaviour, the last for fixes alone. The newest version goes at
 the top; a release is refused if its version has no section here.
 
+## 0.11.0
+
+- Food to Keep sets how much pet food to hold on to.
+- The Shard Tracker shows a Spellstone slot.
+- The pet XP bar and Feed button can sit by the pet frame.
+- The Compendium says why a tamed beast ranks where it does.
+- Various bug fixes.
+
 ## 0.10.0
 
 - Feeding waits until your pet has finished eating.
