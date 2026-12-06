@@ -606,3 +606,5 @@ L["Puts every Blackthornes window back where it started. Your settings and data 
 L["Every window is back in its first spot."] = "Chaque fenêtre est revenue à sa première place."
 L["put every Blackthornes window back where it started (reset)"] = "remettre chaque fenêtre Blackthornes à sa place de départ (reset)"
 L["Type /bpet windows reset to put every window back in its first spot."] = "Tape /bpet windows reset pour remettre chaque fenêtre à sa première place."
+
+L["Open or close the window"] = "Ouvrir ou fermer la fenêtre"
