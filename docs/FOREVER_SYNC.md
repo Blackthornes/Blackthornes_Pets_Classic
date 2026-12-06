@@ -3,7 +3,8 @@
 Where this Classic Era copy stands against Forever Pets
 (`Blackthornes/Blackthornes_Pets`). Forever is only ever read from here.
 
-Last Forever commit copied over: `0380043` (Forever main, idea check of 2026-11-21).
+Last Forever commit copied over: `9393f84` (Forever main, read up to `e852836`,
+2026-12-06).
 The first copy was made from `dfc8d41` (Forever main, the merge of
 its PR #138, 2026-10-24). This copy was made from it with its history on
 2026-10-24.
@@ -89,6 +90,23 @@ Copied over since, one at a time:
     two pets of one name apart; `0380043` Feed button and Pet XP bar On
     Pet Frame, hand ported: Classic has no per-class row hiding in
     Settings, and the bar's choice shares its row with Set Default.
+  - The catch-up of 2026-12-06 (Forever main read up to `e852836`):
+    `dbe449a` mob IDs read from creature GUIDs with any realm part;
+    `5c83167` the food line links in chat and shows its tooltip;
+    `352ccbb` a key to open or close the window; `14b70fa` and `e3acde4`
+    Pets Settings: Set Default and "Window Locations:" (on Classic's
+    General page; the What's New rows there are shared choices, so Set
+    Default leaves them); `4257b79` the Shard Tracker's Soulstone time and
+    holder, and "Click to Make Stones:" (Classic keeps its Pet page as it
+    is, so no per-class rows); `9393f84` the Pet XP bar's Free spot and the
+    zone marker going with its arrow (the arrow's own part is in the shared
+    arrow files); `ccc3367` the Shard Tracker's buttons go after a fight
+    and its words keep their place (its My Pets part left out). Left out:
+    the look redesigns (warm panels, round fold, plainer screens, hero
+    card), My Pets, Skills to Find, the Beast Sheet and Next Step, which
+    stand on those looks and grow the window; the stable probe; Forever's
+    own data and tools; and the shared travel, arrow, window and minimap
+    files, which another catch-up brings over for all five.
 
 Every catch-up reads `docs/CLASSIC_DIFFERENCES.md` first, and the PR that
 brings Forever commits over updates the line above to the newest one it took.
