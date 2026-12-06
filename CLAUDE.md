@@ -400,6 +400,15 @@ learned (`Stones.SPELLSTONES`, `SPELL_SPELLS`, Classic's IDs).
 `Stones.SOULSTONES` are Classic's item IDs. Tested in
 `tools/test_shardtracker.lua`. Not yet seen in game.
 
+"Click to Make Stones:" under the tracker (2026-12-06, from Forever's
+`4257b79`; `shardTrackerClicks`, never rename it) turns the stone buttons
+on or off, and the Soulstone slot shows its time left and who holds it.
+Pets Settings: Set Default on the General page (`SettingsUI:RestoreDefaults`,
+two clicks) puts every Pets setting back and keeps data, window spots and
+the shared choices; tested in `tools/test_restoredefaults.lua`. A key
+binding opens or closes the window, and a click on the food line links it
+in chat.
+
 ## Healthstone and Soulstone reminder
 
 The owner said yes (2026-10-24): once a fight ends, a warlock who can make

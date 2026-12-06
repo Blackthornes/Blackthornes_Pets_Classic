@@ -614,6 +614,19 @@ function UI:BuildStatus()
     self.foodIcon, self.foodCount, self.foodName = icon, count, foodName
     self.foodMark, self.foodNameLabel = foodMark, foodName
     self.rows.food = { value = foodSub }
+    self.foodLine = line
+
+    -- The food is an item like any in your bags: the game's own tooltip
+    -- under the mouse, Shift-click links it in chat, Ctrl-click tries it on.
+    line:EnableMouse(true)
+    line:SetScript("OnEnter", function(owner)
+        local itemID = UI.foodItemID
+        if itemID and Widgets.ItemTooltip(owner, itemID) then GameTooltip:Show() end
+    end)
+    line:SetScript("OnLeave", function() if GameTooltip then GameTooltip:Hide() end end)
+    line:SetScript("OnMouseUp", function(_, button)
+        if button == "LeftButton" and UI.foodItemID then Widgets.ItemClick(UI.foodItemID) end
+    end)
 
     -- How long the food lasts, as a gold bar and the words under it.
     local lasts = CreateFrame("Frame", nil, food)
@@ -1468,6 +1481,7 @@ function UI:ShowFood(status, top)
     local stacks = ns.Food:Latest(status)
     local best = stacks[1]
     local total = ns.Food:Count(stacks)
+    self.foodItemID = best and tonumber(best.itemID) or nil
     self.foodIcon:SetShown(best ~= nil)
     if best then
         local icon = ItemIcon(best.itemID)
@@ -1720,6 +1734,12 @@ end
 function UI:Hide()
     if self.frame then self.frame:Hide() end
 end
+
+-- The window's key, under Options, Keybindings, AddOns (Bindings.xml).
+-- No key is set for the player. It does what /bpet on its own does, so
+-- with the one window on it opens or closes this addon's tab.
+_G.BINDING_HEADER_BLACKTHORNESPETS = "Blackthornes Pets"
+_G.BINDING_NAME_BLACKTHORNESPETS_TOGGLE = L["Open or close the window"]
 
 function UI:Toggle()
     if self.frame and self.frame:IsShown() then
