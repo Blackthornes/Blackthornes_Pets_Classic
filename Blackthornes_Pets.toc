@@ -32,6 +32,7 @@ Data\DemonBooks.lua
 Data\Compendium.lua
 Data\Travel.lua
 Data\TravelZones.lua
+Data\TravelPaths.lua
 
 Logic\PetStatus.lua
 Logic\Food.lua
@@ -82,5 +83,6 @@ UI\CompendiumWindow.lua
 UI\BeastArrow.lua
 UI\TravelCard.lua
 UI\TravelMap.lua
+UI\TravelTrail.lua
 
 Probe\Probe.lua

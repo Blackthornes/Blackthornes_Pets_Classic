@@ -70,8 +70,20 @@ function BeastArrow.IsOn()
     return ns.db ~= nil and ns.db.beastArrow == true
 end
 
+
+--- Take off the gold map marker (UI/SpotMarker.lua) laid with this arrow,
+--- so nothing is left behind once the arrow is put away. A marker laid by
+--- something else stays.
+local function ClearMarker(arrow)
+    local marker = ns.SpotMarker
+    if marker and type(marker.current) == "table" and marker.current.arrow == arrow then
+        pcall(marker.Clear, marker)
+    end
+end
+
 function BeastArrow:SetOn(on)
     ns.db.beastArrow = on and true or false
+    if not on then ClearMarker(self) end
     if on and ns.BeastArrowUI and ns.BeastArrowUI.Claim then ns.BeastArrowUI:Claim() end
     self:Changed()
     for _, name in ipairs({ "CompendiumUI", "SettingsUI" }) do
@@ -140,6 +152,7 @@ end
 --- Stop following any beast or place.
 function BeastArrow:Clear()
     if ns.charDB then ns.charDB.arrowBeast, ns.charDB.arrowPlace = nil, nil end
+    ClearMarker(self)
     self:Changed()
 end
 
@@ -513,6 +526,8 @@ function BeastArrow:TripState(state, trip, here)
         local point = ns.Travel.MapPos(trip.continent, trip.north, trip.west)
         if point then point.mx, point.my = point.x, point.y end
         trip.point = point
+        -- The corpse run: "Your body" and how far.
+        if trip.corpse then state.distance = BeastArrow.Yards(yards) end
         if not trip.atStop then
             local far = BeastArrow.Yards(yards)
             state.note = state.note ~= "" and (state.note .. ", " .. far) or far
@@ -554,6 +569,9 @@ function BeastArrow:Check()
 
     ns.PrintRaw(("  in an instance: %s"):format(BeastArrow.Inside() and "yes, so the arrow hides" or "no"))
     if ns.TomTom then ns.PrintRaw(ns.TomTom.CheckLine()) end
+    if ns.Travel and ns.Travel.CorpseCheck then ns.PrintRaw(ns.Travel.CorpseCheck(self:Here())) end
+    if ns.Travel and ns.Travel.RideCheck then ns.PrintRaw(ns.Travel:RideCheck()) end
+    if ns.Travel and ns.Travel.PathCheck then ns.PrintRaw(ns.Travel:PathCheck()) end
     if ns.Travel then
         local count = 0
         for _ in pairs(ns.Travel:AllFlights()) do count = count + 1 end

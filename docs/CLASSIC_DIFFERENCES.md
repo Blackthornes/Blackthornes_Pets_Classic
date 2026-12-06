@@ -138,3 +138,12 @@ adds them again leaves them out.
 
 - The eating check reads the Feed Pet effect's name with `GetSpellInfo`
   where Era has no `C_Spell.GetSpellName`.
+
+## The way there card keeps Era's look
+
+Forever's newer travel steps came over (2026-12-06), but Era keeps its
+older card with a row a step and its own dial. A step's "around" line
+(Walk Around Danger) goes under the step you are on, a teleport reads like
+the Hearthstone, and the arrow turns pale blue on a corpse run. Forever's
+walked borders (`Data/TravelPaths.lua`) came too; all six are in zones Era
+shares.
