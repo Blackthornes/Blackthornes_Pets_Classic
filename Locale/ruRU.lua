@@ -530,6 +530,12 @@ L["Teaches Me Something New"] = "Учит новому"
 L["You are level %d."] = "У тебя %d-й уровень."
 L["Got It"] = "Понятно"
 
+L["%d min"] = "%d мин."
+L["Ready"] = "Готов"
+L["Click to make one. Uses 1 shard."] = "Нажми, чтобы создать. Нужен 1 осколок."
+L["Click to Make Stones:"] = "Камни по клику:"
+L["Click a stone on the Shard Tracker to make it or use it."] = "Нажми на камень в счётчике осколков, чтобы создать или использовать его."
+
 -- The Pet XP bar
 L["PET XP BAR"] = "ПОЛОСА ОПЫТА ПИТОМЦА"
 L["Pet XP Bar:"] = "Полоса опыта питомца:"
@@ -601,10 +607,15 @@ L["Mute All Sounds:"] = "Выключить все звуки:"
 L["turn every Blackthornes sound off or back on (on/off)"] = "выключить или снова включить все звуки Blackthornes (on/off)"
 L["All Blackthornes sounds are off. /bpet mute off turns them back on."] = "Все звуки Blackthornes выключены. /bpet mute off включит их снова."
 L["Blackthornes sounds are back on."] = "Звуки Blackthornes снова включены."
-L["Window Spots:"] = "Места окон:"
+L["Window Locations:"] = "Положение окон:"
 L["Puts every Blackthornes window back where it started. Your settings and data stay the same."] = "Возвращает каждое окно Blackthornes на его первое место. Твои настройки и данные не меняются."
 L["Every window is back in its first spot."] = "Каждое окно снова на своём первом месте."
 L["put every Blackthornes window back where it started (reset)"] = "вернуть каждое окно Blackthornes на первое место (reset)"
 L["Type /bpet windows reset to put every window back in its first spot."] = "Введи /bpet windows reset, чтобы вернуть каждое окно на его первое место."
 
 L["Open or close the window"] = "Открыть или закрыть окно"
+
+-- Pets Settings: Set Default (2026-11-23)
+L["Pets Settings:"] = "Настройки Pets:"
+L["Puts every Pets setting back to how it started. Your saved data stays. So do your window locations and the choices on this page."] = "Возвращает каждую настройку Pets к началу. Твои сохранённые данные остаются. Положение окон и выбор на этой странице тоже остаются."
+L["Every Pets setting is back to how it started."] = "Все настройки Pets снова как в начале."
