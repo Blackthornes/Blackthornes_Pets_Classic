@@ -535,6 +535,11 @@ L["Ready"] = "Готов"
 L["Click to make one. Uses 1 shard."] = "Нажми, чтобы создать. Нужен 1 осколок."
 L["Click to Make Stones:"] = "Камни по клику:"
 L["Click a stone on the Shard Tracker to make it or use it."] = "Нажми на камень в счётчике осколков, чтобы создать или использовать его."
+L["Shard tracker is back in its first spot."] = "Счётчик осколков вернулся на прежнее место."
+L["See-Through:"] = "Прозрачность:"
+L["Shard tracker: on."] = "Счётчик осколков: вкл."
+L["Shard tracker: off."] = "Счётчик осколков: выкл."
+L["show your soul shards and stones on screen (on, off, reset)"] = "показывает осколки души и камни на экране (on, off, reset)"
 
 -- The Pet XP bar
 L["PET XP BAR"] = "ПОЛОСА ОПЫТА ПИТОМЦА"
