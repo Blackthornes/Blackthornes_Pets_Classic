@@ -903,6 +903,12 @@ function UI.IsBeastSkill(name)
     return UI.beastSkillNames[name] == true
 end
 
+--- A skill's name as the player's game writes it; the English name stays
+--- the key for icons, tags and lookups.
+function UI.SkillName(name)
+    return ns.Taming and ns.Taming.ShownName and ns.Taming:ShownName(name) or name
+end
+
 --- The words on a demon's skill line.
 function UI.DemonSkillLines(plan, section)
     local muted = ns.COLORS.muted
@@ -910,10 +916,10 @@ function UI.DemonSkillLines(plan, section)
     for _, skill in ipairs(plan[section] or {}) do
         local label, value
         if section == "known" then
-            label, value = skill.name, L.Format("Rank %d", skill.rank)
+            label, value = UI.SkillName(skill.name), L.Format("Rank %d", skill.rank)
         else
             local name = section == "learn" and ns.DemonSkills.BookName(skill)
-                or L.Format("%s (Rank %d)", skill.name, skill.rank)
+                or L.Format("%s (Rank %d)", UI.SkillName(skill.name), skill.rank)
             label = ("%s |c%s\194\183 %s|r"):format(name, muted, L["Demon trainer"])
             if section == "learn" then
                 value = skill.cost and UI.Money(skill.cost) or ""
@@ -933,11 +939,11 @@ function UI.SkillLines(plan, section)
     local muted = ns.COLORS.muted
     local out = {}
     for _, skill in ipairs(plan[section] or {}) do
-        local name = L.Format("%s Rank %d", skill.name, skill.rank)
+        local name = L.Format("%s Rank %d", UI.SkillName(skill.name), skill.rank)
         local label, value = name, nil
         if section == "known" then
             value = L.Format("Rank %d", skill.rank)
-            label = skill.name
+            label = UI.SkillName(skill.name)
         elseif section == "learn" then
             local from = skill.from == "hunter" and L["from your Beast Training"] or L["from a pet trainer"]
             label = ("%s |c%s\194\183 %s|r"):format(name, muted, from)
