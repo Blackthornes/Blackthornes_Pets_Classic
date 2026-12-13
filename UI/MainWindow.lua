@@ -881,7 +881,7 @@ function UI:BuildSkills()
     local foot = CreateFrame("Frame", nil, inner)
     foot:SetHeight(SKILL_FOOT)
     Theme.Fill(foot, "glass")
-    local way = Widgets.CreateButton(foot, L["Show the Way"], function() UI:ShowTheWayToTrainer() end,
+    local way = Widgets.CreateButton(foot, L["Take Me There"], function() UI:ShowTheWayToTrainer() end,
         { primary = true, width = 100, height = 22 })
     way:SetPoint("RIGHT", -8, 0)
     local trainer = Theme.CreateLabel(foot, "small", "muted")

@@ -567,7 +567,7 @@ function CompendiumUI:OpenMenu(entry)
     local where = entry.zone ~= nil
     ns.RowMenu:Open({
         { text = L["Show on Map"], disabled = not where, run = function() ns.Compendium:Pin(entry) end },
-        { text = L["Show the Way"], disabled = not where, run = function() CompendiumUI:AimArrow(entry) end },
+        { text = L["Take Me There"], disabled = not where, run = function() CompendiumUI:AimArrow(entry) end },
     }, { title = entry.name })
 end
 
