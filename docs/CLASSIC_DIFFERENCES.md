@@ -147,3 +147,10 @@ older card with a row a step and its own dial. A step's "around" line
 the Hearthstone, and the arrow turns pale blue on a corpse run. Forever's
 walked borders (`Data/TravelPaths.lua`) came too; all six are in zones Era
 shares.
+
+## The shared minimap button has no launcher
+
+`UI/SharedMinimap.lua` is FILE_VERSION 5 in Classic (2026-12-13, the same
+in all five): Forever's middle-click for Farmer and its hover line came
+over, but not the launcher Forever's copy registers, which needs another
+library Era's copies don't carry.
