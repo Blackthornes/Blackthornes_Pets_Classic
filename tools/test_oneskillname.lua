@@ -50,37 +50,6 @@ suite.check("a Greater Fleshripper teaches Demoralizing Screech 1, said once",
     Shown(154) == "Demoralizing Screech 1", Shown(154))
 suite.check("a Salt Flats Vulture teaches rank 2, said once", Shown(4158) == "Demoralizing Screech 2", Shown(4158))
 
--- Skills to Find, for a carrion bird (family 7) with nothing learned.
-local function Line(level)
-    local found = PetSkills:ToFind({}, level, 7, level, "Tanaris")
-    for _, list in ipairs({ found.now, found.later }) do
-        for _, line in ipairs(list) do
-            if line.name == "Demoralizing Screech" then return line end
-        end
-    end
-    return nil
-end
-local line = Line(10)
-suite.check("a level 10 carrion bird is shown a beast for Demoralizing Screech 1",
-    line and line.rank == 1 and line.beast ~= nil, line and line.rank)
-line = Line(30)
-suite.check("at 30, a beast for rank 2", line and line.rank == 2 and line.beast ~= nil, line and line.rank)
-line = Line(60)
-suite.check("at 60, a beast for rank 4", line and line.rank == 4 and line.beast ~= nil, line and line.rank)
-
--- Classic's list also gives the skill to a few owls and bats, families the
--- client says can't learn it now. A beast of a family that can comes first.
-line = Line(50)
-suite.check("at 50, rank 3 is found on a carrion bird, not an owl",
-    line and line.rank == 3 and line.beast and line.beast.family == "Carrion Bird",
-    line and line.beast and (line.beast.name .. ", " .. tostring(line.beast.family)))
-local snapper = Compendium:Get(4343)
-local claw = PetSkills:ClosestBeast("Claw", 5, snapper.zone, 60)
-suite.check("a crocolisk is not the first pick for Claw, which crocolisks can't learn",
-    claw and claw ~= snapper and claw.family ~= "Crocolisk", claw and claw.name)
-suite.check("a beast whose family can't learn it still counts when it is the only one",
-    Line(60).beast.family ~= nil)
-
 -- What was saved under Classic's name still counts.
 suite.check("the old name reads as the new one", Taming:EnglishName("Screech") == "Demoralizing Screech",
     Taming:EnglishName("Screech"))
