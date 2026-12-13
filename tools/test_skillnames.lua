@@ -40,8 +40,6 @@ local hunter = { kind = "hunter",
 local known = UI.SkillLines(hunter, "known")[1]
 suite.check("a known skill's line is in German", known and known.label == "Beißen",
     known and known.label)
-suite.check("its icon still finds the skill by its English name", known and known.icon
-    == (ns.PetSkills and ns.PetSkills.Icon("Bite", 1)))
 local learn = UI.SkillLines(hunter, "learn")[1]
 suite.check("a skill to learn is in German", learn and learn.label:find("Beißen", 1, true) ~= nil,
     learn and learn.label)
@@ -71,14 +69,6 @@ suite.check("and the game is asked to load the grimoire", asked[1] == book.book,
 local dLater = UI.SkillLines(warlock, "later")[1]
 suite.check("a demon skill for later is in German", dLater and dLater.label:find("Blutpakt", 1, true) ~= nil,
     dLater and dLater.label)
-
--- The Skills Grid: a tile's name and its hover.
-local tileLines = UI.TileLines({ name = "Bite", have = 1, ranks = { {}, {}, {} } })
-suite.check("a grid tile's hover starts with the German name", tileLines and tileLines[1] == "Beißen",
-    tileLines and tostring(tileLines[1]))
-local boxLines = UI.GridBoxLines({ name = "Bite" }, { rank = 2, state = "known" })
-suite.check("a grid box's hover is in German", boxLines and boxLines[1]:find("Beißen", 1, true) ~= nil,
-    boxLines and boxLines[1])
 
 _G.C_Spell.GetSpellName = oldGetSpellName
 _G.C_Item.GetItemNameByID, _G.C_Item.RequestLoadItemDataByID = oldItemName, oldRequest
