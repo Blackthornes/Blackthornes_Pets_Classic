@@ -5,6 +5,10 @@
 local _, ns = ...
 
 ns.WHATS_NEW = {
+    { version = "0.13.0", lines = {
+        "Take Me There leads you to a beast.",
+        "The Compendium search finds a skill by the name you see.",
+    } },
     { version = "0.12.0", lines = {
         "The Shard Tracker shows your Soulstone's time and who holds it.",
         "Click to Make Stones turns the stone buttons on or off.",
@@ -18,9 +22,5 @@ ns.WHATS_NEW = {
         "The Shard Tracker shows a Spellstone slot.",
         "The pet XP bar and Feed button can sit by the pet frame.",
         "The Compendium says why a tamed beast ranks where it does.",
-    } },
-    { version = "0.9.0", lines = {
-        "A new pet XP bar shows your hunter pet's progress.",
-        "A new Shard Tracker shows a warlock's soul shards and stones.",
     } },
 }

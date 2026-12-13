@@ -23,6 +23,14 @@ tell a friend: no hype, no questions to the reader, no exclamation marks
 outside the thanks line, no dashes as punctuation, no "now you can". The
 tool prints a note for a shipped line that reads like an advert.
 
+## 0.13.0
+
+- Take Me There leads you to a beast.
+- The Compendium search finds a skill by the name you see.
+
+Fixes and changes:
+- Various bug fixes.
+
 ## 0.12.0
 
 - The Shard Tracker shows your Soulstone's time and who holds it.
