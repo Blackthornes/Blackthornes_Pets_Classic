@@ -503,7 +503,7 @@ local Compendium = function() return ns.Compendium end
 function CompendiumUI.SkillText(skills)
     local parts = {}
     for i, skill in ipairs(skills) do
-        local text = ("%s %d"):format(skill.name, skill.rank)
+        local text = ("%s %d"):format(ns.Taming:ShownName(skill.name), skill.rank)
         local known = ns.Taming:Knows(skill)
         if known == true then
             text = Colored("good", text)
