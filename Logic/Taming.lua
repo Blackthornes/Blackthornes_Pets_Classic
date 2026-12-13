@@ -21,6 +21,39 @@ local Taming = ns.NewModule("Taming")
 
 local function Plain(value) return ns.PetStatus.Plain(value) end
 
+--------------------------------------------------------------------------------
+-- One name for one skill
+--
+-- Data/BeastSkills.lua is Classic's list and names a spell as Classic did;
+-- Data/PetTraining.lua is this client's and names it as the game does now
+-- ("Screech" there is "Demoralizing Screech" here). Two names made one skill
+-- two: it showed twice on a beast, and Skills to Find never found a beast
+-- for it. So the client's name is laid over Classic's as the files load.
+-- OLD_NAMES keeps Classic's name readable, since tames and Beast Training
+-- notes saved before this hold it. A name the client still uses for another
+-- skill is never taken for an old one.
+--------------------------------------------------------------------------------
+
+Taming.OLD_NAMES = {}
+
+do
+    local training = ns.PetTrainingData or {}
+    local spells, skills = training.SPELLS or {}, training.SKILLS or {}
+    for spell, skill in pairs(ns.BeastSkills and ns.BeastSkills.SKILLS or {}) do
+        local row = spells[spell]
+        local name = type(row) == "table" and row[1]
+        if type(name) == "string" and name ~= "" and name ~= skill.name then
+            if not skills[skill.name] then Taming.OLD_NAMES[skill.name] = name end
+            skill.name = name
+        end
+    end
+end
+
+--- A skill's name as the data has it now, for one saved under Classic's.
+local function NameNow(name)
+    return Taming.OLD_NAMES[name] or name
+end
+
 local function Resolve(path)
     local value = _G
     for part in path:gmatch("[^.]+") do
@@ -42,7 +75,55 @@ end
 
 --- "Bite (Rank 3)", the way the game writes it.
 function Taming.Label(skill)
-    return L.Format("%s (Rank %d)", skill.name, skill.rank)
+    return L.Format("%s (Rank %d)", Taming:ShownName(skill.name), skill.rank)
+end
+
+local spellOf
+
+--- One spell of a skill, by the data's English name: the pet's or demon's
+--- spell for its lowest rank in the taming, trainer or grimoire data.
+local function SpellOf(english)
+    if not spellOf then
+        spellOf = {}
+        local function Keep(name, rank, spell)
+            if type(name) ~= "string" or type(rank) ~= "number" or type(spell) ~= "number" then return end
+            local had = spellOf[name]
+            if not had or rank < had.rank then spellOf[name] = { rank = rank, spell = spell } end
+        end
+        for spell, skill in pairs(ns.BeastSkills and ns.BeastSkills.SKILLS or {}) do
+            Keep(skill.name, skill.rank, spell)
+        end
+        for name, ranks in pairs(ns.PetTrainingData and ns.PetTrainingData.SKILLS or {}) do
+            for rank, row in pairs(ranks) do
+                if type(row) == "table" then Keep(name, rank, row.spell or row.teach) end
+            end
+        end
+        for _, demon in pairs(ns.DemonBooksData and ns.DemonBooksData.DEMONS or {}) do
+            for name, ranks in pairs(type(demon) == "table" and demon.skills or {}) do
+                for rank, row in pairs(ranks) do
+                    if type(row) == "table" then Keep(name, rank, row.spell) end
+                end
+            end
+        end
+    end
+    local found = spellOf[english]
+    return found and found.spell
+end
+
+--- A skill's name as the player's game writes it ("Beißen" for "Bite" on a
+--- German client): the client's name for one of its spells, read once. The
+--- English name until the game names the spell. Only for showing: the
+--- English name stays the key everywhere else.
+function Taming:ShownName(english)
+    if type(english) ~= "string" then return english end
+    local kept = self.shownNames and self.shownNames[english]
+    if kept then return kept end
+    local spell = SpellOf(english)
+    local name = spell and Call("C_Spell.GetSpellName", spell)
+    if type(name) ~= "string" or name == "" then return english end
+    self.shownNames = self.shownNames or {}
+    self.shownNames[english] = name
+    return name
 end
 
 local function Key(name, rank)
@@ -113,7 +194,7 @@ end
 --- German one), or the name itself when nothing matches.
 function Taming:EnglishName(name)
     if type(name) ~= "string" then return name end
-    return self:SkillNames()[name] or name
+    return NameNow(self:SkillNames()[name] or name)
 end
 
 --- The Classic skill of this name and rank, for the spell a hunter learns.
@@ -140,7 +221,7 @@ function Taming:SkillsFor(npcID)
         for _, skill in ipairs(tamed.skills) do
             local classic = ClassicSkill(skill.name, skill.rank)
             out[#out + 1] = {
-                name = skill.name, rank = skill.rank,
+                name = type(skill.name) == "string" and NameNow(skill.name) or skill.name, rank = skill.rank,
                 teach = classic and classic.teach, seen = true,
             }
         end
@@ -208,7 +289,7 @@ function Taming:Knows(skill)
     if record then
         for key in pairs(record.known) do
             local knownName, knownRank = key:match("^(.-)#(%d+)$")
-            if knownName == name and tonumber(knownRank) >= rank then return true end
+            if knownName and NameNow(knownName) == name and tonumber(knownRank) >= rank then return true end
         end
     end
 

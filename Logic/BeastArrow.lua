@@ -92,6 +92,15 @@ function BeastArrow:SetOn(on)
     end
 end
 
+--- The pill showed "You're there" a moment (UI/BeastArrow.lua): the arrow
+--- puts itself away as its close gem does, the beast or trainer it tracked
+--- forgotten with its map marker (the owner, 2026-12-05).
+function BeastArrow:Arrived()
+    self:SetOn(false)
+    self:Clear()
+    return true
+end
+
 --- Something the arrow shows changed: work it out again on the next draw.
 function BeastArrow:Changed()
     self.listedAt = nil
@@ -157,14 +166,15 @@ function BeastArrow:Clear()
 end
 
 --- A trainer's or vendor's window opened: if the arrow led to that NPC, it
---- is put away, since you are there.
+--- is put away, since you are there, as when you walk up to him (Arrived).
+--- A beast it followed before the trainer took over is forgotten with it,
+--- so the arrow never swings back to it.
 function BeastArrow:OnTrainer()
     local place = ns.charDB and ns.charDB.arrowPlace
     if type(place) ~= "table" then return end
     local npc = ns.Taming:NpcID(Read(_G.UnitGUID, "npc"))
     if npc and npc == tonumber(place.id) then
-        ns.charDB.arrowPlace = nil
-        self:Changed()
+        self:Arrived()
     end
 end
 

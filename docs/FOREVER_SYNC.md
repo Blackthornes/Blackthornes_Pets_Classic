@@ -131,3 +131,13 @@ brings Forever commits over updates the line above to the newest one it took.
   FILE_VERSION 10, `SharedWindow.STRATA`, `Strata`, the vendor's `below`).
   Not taken: `bd73884` (a launcher needs another library), `564cda0` and
   `d12dbff` (built on Forever's newer window, which Era's has not caught up to).
+- 2026-12-12 idea check (2026-12-13): `01f906d`, `470ef14`, `329a26b`,
+  `724734f`, `364068d`, `afa4c36`, `078d936`, `f0a0f9d`, `a516971` as they
+  are (`Logic/Travel.lua` FILE_VERSION 9, the same in all five); `eacb4fa`
+  (the Beast Arrow button), `410974e`, `fb07cae`, `30edf99` in part;
+  `3e43c3f` (Take Me There) and the Compendium search part of `90751c9`
+  by hand; `87a1f7c` by hand as `UI/SharedMinimap.lua` FILE_VERSION 5
+  (Farmer's middle-click and its hover line), without the launcher.
+  Not taken: `91102ea` (needs My Pets), `0f48b54` (Pet Strip and Next
+  Step), the My Pets and Next Step parts of `90751c9`; Skills to Find and
+  the Skills Grid stay Forever's.
