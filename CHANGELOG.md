@@ -4,6 +4,12 @@ Versions follow [semantic versioning](https://semver.org): the middle number
 moves for new behaviour, the last for fixes alone. The newest version goes at
 the top; a release is refused if its version has no section here.
 
+## 0.13.0
+
+- Take Me There leads you to a beast.
+- The Compendium search finds a skill by the name you see.
+- Various bug fixes.
+
 ## 0.12.0
 
 - The Shard Tracker shows your Soulstone's time and who holds it.
