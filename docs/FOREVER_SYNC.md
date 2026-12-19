@@ -108,6 +108,11 @@ Copied over since, one at a time:
     own data and tools; and the shared travel, arrow, window and minimap
     files, which another catch-up brings over for all five.
 
+- 2026-12-19: `b1b5c25` the one window stays shut after a close on leaving a
+  vendor (Classic SharedWindow FILE_VERSION 11, with its test). Not taken:
+  `48fdfd8`, since Classic has no switches or toggle chips and its house kit
+  chips already measure their own label.
+
 Every catch-up reads `docs/CLASSIC_DIFFERENCES.md` first, and the PR that
 brings Forever commits over updates the line above to the newest one it took.
 - Shared travel and arrow files, the same in all five Classic repos
