@@ -72,7 +72,10 @@ also calls the pet with none out, revives a dead one, `[@pet,dead]` and
 character in `lastDemon`, never rename it; in combat with the pet alive it
 casts Mend Pet, `[@pet,exists,nodead,combat]`; and a second key, "Dismiss pet",
 is its own secure button `BlackthornesPetsDismissKey` that only casts Dismiss
-Pet, 2026-10-11), and the
+Pet, 2026-10-11; every key sits in its own "Blackthornes Pets" section of the
+Key Bindings page, `category="BINDING_CATEGORY_BLACKTHORNESPETS"`, no
+`header`, 2026-12-19 from Forever's `85f467d`; a new key takes the same
+category, `tools/test_keysections.lua`), and the
 taming skills on a beast's tooltip (`Logic/Taming.lua`,
 `UI/TamingTooltip.lua`), from `Data/BeastSkills.lua`, which is generated from
 the vmangos world database's copy of Classic 1.12's CreatureSpellData, never
