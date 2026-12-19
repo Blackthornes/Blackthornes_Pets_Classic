@@ -776,7 +776,7 @@ local function CreateSkillRow(card)
         edge:Show()
         if self.beast and GameTooltip then
             GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
-            GameTooltip:AddLine(self.beast, Theme.Unpack("accent"))
+            GameTooltip:AddLine(UI.SkillName(self.beast), Theme.Unpack("accent"))
             GameTooltip:AddLine(L["Click to see the beasts that teach it."], 0.9, 0.9, 0.9, true)
             GameTooltip:Show()
         end
