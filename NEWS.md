@@ -23,6 +23,13 @@ tell a friend: no hype, no questions to the reader, no exclamation marks
 outside the thanks line, no dashes as punctuation, no "now you can". The
 tool prints a note for a shipped line that reads like an advert.
 
+## 0.14.0
+
+- Pet skill names show in your own language.
+
+Fixes and changes:
+- Various bug fixes.
+
 ## 0.13.0
 
 - Take Me There leads you to a beast.

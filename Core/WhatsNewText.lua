@@ -5,6 +5,9 @@
 local _, ns = ...
 
 ns.WHATS_NEW = {
+    { version = "0.14.0", lines = {
+        "Pet skill names show in your own language.",
+    } },
     { version = "0.13.0", lines = {
         "Take Me There leads you to a beast.",
         "The Compendium search finds a skill by the name you see.",
@@ -16,11 +19,5 @@ ns.WHATS_NEW = {
         "The food line links in chat.",
         "The way there walks around zones too high for you.",
         "The way there leads a ghost back to its body.",
-    } },
-    { version = "0.11.0", lines = {
-        "Food to Keep sets how much pet food to hold on to.",
-        "The Shard Tracker shows a Spellstone slot.",
-        "The pet XP bar and Feed button can sit by the pet frame.",
-        "The Compendium says why a tamed beast ranks where it does.",
     } },
 }
