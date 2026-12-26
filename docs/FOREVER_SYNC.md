@@ -3,8 +3,7 @@
 Where this Classic Era copy stands against Forever Pets
 (`Blackthornes/Blackthornes_Pets`). Forever is only ever read from here.
 
-Last Forever commit copied over: `9393f84` (Forever main, read up to `e852836`,
-2026-12-06).
+Last Forever commit copied over: `ac4dfd1` (Forever main, 2026-12-26).
 The first copy was made from `dfc8d41` (Forever main, the merge of
 its PR #138, 2026-10-24). This copy was made from it with its history on
 2026-10-24.
@@ -152,3 +151,10 @@ brings Forever commits over updates the line above to the newest one it took.
   Not taken: `91102ea` (needs My Pets), `0f48b54` (Pet Strip and Next
   Step), the My Pets and Next Step parts of `90751c9`; Skills to Find and
   the Skills Grid stay Forever's.
+- 2026-12-26 idea check: `129b7dd` (a stopped animation stays stopped),
+  `ac4dfd1` (the Compendium keeps its place) as they are; `2c81251` in part
+  (a second tame keeps its place; the Feed button part needs Forever's
+  newer Set Default); What's New uses the font the player picked
+  (`UI/WhatsNew.lua` FILE_VERSION 8, the same in all five). Not taken:
+  `9269c38`, `2660243`, `211040c` (built on Forever's fight flag, Pet Strip,
+  My Pets, Skills Grid and newer Settings).
